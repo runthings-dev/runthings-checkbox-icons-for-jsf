@@ -24,7 +24,6 @@ Checkbox Icons for JetSmartFilters reads icons from term metadata and displays t
 
 = What should the term metadata contain? =
 
-* Elementor custom icon font: the icon class string from an installed Elementor custom icon set.
 * JetEngine Icon Picker: the value saved by a JetEngine Icon Picker field on the term. The add-on uses JetEngine to load the icon library's stylesheet.
 * CSS class: one or more space-separated classes defined in your site's CSS.
 * Media image: a WordPress image attachment ID. Existing SVG image attachments can also be used.

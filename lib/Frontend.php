@@ -2,8 +2,6 @@
 
 namespace Runthings\CheckboxIconsForJsf;
 
-use Elementor\Icons_Manager;
-use Elementor\Plugin as Elementor;
 use Jet_Engine_Icons_Manager;
 use Jet_Smart_Filters_Filter_Instance;
 use WP_Term;
@@ -11,8 +9,6 @@ use WP_Term;
 defined( 'ABSPATH' ) || exit;
 
 final class Frontend {
-	private ?array $libraries = null;
-
 	public function print_icon_data( array $args, Jet_Smart_Filters_Filter_Instance $filter ): void {
 		if ( 'checkboxes' !== $filter->type->get_id() || empty( $args['options'] ) ) {
 			return;
@@ -27,8 +23,12 @@ final class Frontend {
 		$taxonomy = get_post_meta( $filter_id, '_source_taxonomy', true );
 		$meta_key = get_post_meta( $filter_id, Settings::META_KEY, true );
 		$source = get_post_meta( $filter_id, Settings::SOURCE, true ) ?: 'css';
+		if ( 'elementor' === $source ) {
+			$source = 'css';
+		}
+
 		if ( ! is_string( $taxonomy ) || ! taxonomy_exists( $taxonomy ) || ! is_string( $meta_key ) ||
-			! in_array( $source, array( 'css', 'elementor', 'jetengine', 'media' ), true ) ) {
+			! in_array( $source, array( 'css', 'jetengine', 'media' ), true ) ) {
 			return;
 		}
 
@@ -121,7 +121,7 @@ final class Frontend {
 		$classes = array_values( array_filter( $classes, static function ( string $class ): bool {
 			return $class === sanitize_html_class( $class );
 		} ) );
-		if ( ! $classes || ( 'elementor' === $source && ! $this->enqueue_icon_font( $classes ) ) ) {
+		if ( ! $classes ) {
 			return null;
 		}
 
@@ -139,48 +139,5 @@ final class Frontend {
 		}
 
 		return array( 'classes' => $classes );
-	}
-
-	private function enqueue_icon_font( array $classes ): bool {
-		if ( ! class_exists( Icons_Manager::class ) ) {
-			return false;
-		}
-
-		$this->libraries ??= Icons_Manager::get_icon_manager_tabs_config();
-		$handle = '';
-		$longest_prefix = 0;
-		foreach ( $this->libraries as $library ) {
-			if ( empty( $library['custom_icon_post_id'] ) || empty( $library['prefix'] ) || empty( $library['name'] ) ) {
-				continue;
-			}
-
-			$prefix = $library['prefix'];
-			$prefix_length = strlen( $prefix );
-			if ( $prefix_length <= $longest_prefix ) {
-				continue;
-			}
-
-			foreach ( $classes as $class ) {
-				if ( str_starts_with( $class, $prefix ) && strlen( $class ) > $prefix_length ) {
-					$handle = 'elementor-icons-' . $library['name'];
-					$longest_prefix = $prefix_length;
-					break;
-				}
-			}
-		}
-
-		if ( '' === $handle ) {
-			return false;
-		}
-		if ( ! wp_style_is( $handle, 'registered' ) && isset( Elementor::$instance->icons_manager ) ) {
-			Elementor::$instance->icons_manager->register_styles();
-		}
-
-		if ( ! wp_style_is( $handle, 'registered' ) ) {
-			return false;
-		}
-
-		wp_enqueue_style( $handle );
-		return true;
 	}
 }
