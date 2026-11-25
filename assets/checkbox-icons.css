@@ -1,0 +1,28 @@
+.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    font-size: var(--runthings-jsf-checkbox-icon-size, 1.25em);
+    line-height: 1;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon--start {
+    margin-inline-end: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
+}
+
+.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon--end {
+    margin-inline-start: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
+}
+
+.runthings-jsf-checkbox-icon > span,
+.runthings-jsf-checkbox-icon > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.runthings-jsf-checkbox-icon > img {
+    object-fit: contain;
+}

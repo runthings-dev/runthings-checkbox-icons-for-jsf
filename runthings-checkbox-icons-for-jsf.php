@@ -1,0 +1,27 @@
+<?php
+/**
+ * Plugin Name: Checkbox Icons for JetSmartFilters
+ * Description: Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
+ * Version: 0.1.0
+ * Author: runthingsdev
+ * Author URI: https://runthings.dev
+ * Requires at least: 6.6
+ * Requires PHP: 8.0
+ * Text Domain: runthings-checkbox-icons-for-jsf
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ */
+
+namespace Runthings\CheckboxIconsForJsf;
+
+if (!defined('WPINC')) {
+    die;
+}
+
+const VERSION = '0.1.0';
+const HANDLE = 'runthings-checkbox-icons-for-jsf';
+const PLUGIN_FILE = __FILE__;
+
+require_once __DIR__ . '/lib/Plugin.php';
+
+new Plugin();
