@@ -20,64 +20,9 @@ final class Frontend {
 			return;
 		}
 
-		$taxonomy = get_post_meta( $filter_id, '_source_taxonomy', true );
-		$meta_key = get_post_meta( $filter_id, Settings::META_KEY, true );
-		$source = get_post_meta( $filter_id, Settings::SOURCE, true ) ?: 'css';
-		if ( 'elementor' === $source ) {
-			$source = 'css';
-		}
-
-		if ( ! is_string( $taxonomy ) || ! taxonomy_exists( $taxonomy ) || ! is_string( $meta_key ) ||
-			! in_array( $source, array( 'css', 'jetengine', 'media' ), true ) ) {
-			return;
-		}
-
-		$meta_key = trim( $meta_key );
-		if ( '' === $meta_key ) {
-			return;
-		}
-
-		$term_ids = array();
-		foreach ( $args['options'] as $option ) {
-			// In 3.8.7 both ID and slug URL modes use the term ID as the input value.
-			// Grouped options carry WP_Term objects instead of flat option arrays.
-			$term_id = $option instanceof WP_Term ? $option->term_id : null;
-			if ( is_array( $option ) ) {
-				$term_id = $option['value'] ?? null;
-			}
-			if ( $this->is_positive_id( $term_id ) ) {
-				$term_ids[] = (int) $term_id;
-			}
-		}
-		if ( ! $term_ids ) {
-			return;
-		}
-
-		$terms = get_terms( array(
-			'taxonomy'   => $taxonomy,
-			'include'    => array_unique( $term_ids ),
-			'hide_empty' => false,
-		) );
-		if ( is_wp_error( $terms ) || ! $terms ) {
-			return;
-		}
-
-		update_termmeta_cache( wp_list_pluck( $terms, 'term_id' ) );
-		$icons = array();
-		foreach ( $terms as $term ) {
-			$value = get_term_meta( $term->term_id, $meta_key, true );
-			$icon = $this->prepare_icon( $source, $value );
-			if ( $icon ) {
-				$icons[ $term->term_id ] = $icon;
-			}
-		}
-		if ( ! $icons ) {
-			return;
-		}
-
 		$data = wp_json_encode( array(
 			'placement' => 'end' === get_post_meta( $filter_id, Settings::PLACEMENT, true ) ? 'end' : 'start',
-			'icons'     => $icons,
+			'icons'     => $this->get_icons( $filter_id, $args['options'] ),
 		) );
 		if ( false === $data ) {
 			return;
@@ -92,6 +37,62 @@ final class Frontend {
 			esc_attr( $filter_id ),
 			esc_attr( $data )
 		);
+	}
+
+	private function get_icons( int $filter_id, array $options ): array {
+		$taxonomy = get_post_meta( $filter_id, '_source_taxonomy', true );
+		$meta_key = get_post_meta( $filter_id, Settings::META_KEY, true );
+		$source = get_post_meta( $filter_id, Settings::SOURCE, true ) ?: 'css';
+		if ( 'elementor' === $source ) {
+			$source = 'css';
+		}
+
+		if ( ! is_string( $taxonomy ) || ! taxonomy_exists( $taxonomy ) || ! is_string( $meta_key ) ||
+			! in_array( $source, array( 'css', 'jetengine', 'media' ), true ) ) {
+			return array();
+		}
+
+		$meta_key = trim( $meta_key );
+		if ( '' === $meta_key ) {
+			return array();
+		}
+
+		$term_ids = array();
+		foreach ( $options as $option ) {
+			// In 3.8.7 both ID and slug URL modes use the term ID as the input value.
+			// Grouped options carry WP_Term objects instead of flat option arrays.
+			$term_id = $option instanceof WP_Term ? $option->term_id : null;
+			if ( is_array( $option ) ) {
+				$term_id = $option['value'] ?? null;
+			}
+			if ( $this->is_positive_id( $term_id ) ) {
+				$term_ids[] = (int) $term_id;
+			}
+		}
+		if ( ! $term_ids ) {
+			return array();
+		}
+
+		$terms = get_terms( array(
+			'taxonomy'   => $taxonomy,
+			'include'    => array_unique( $term_ids ),
+			'hide_empty' => false,
+		) );
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			return array();
+		}
+
+		update_termmeta_cache( wp_list_pluck( $terms, 'term_id' ) );
+		$icons = array();
+		foreach ( $terms as $term ) {
+			$value = get_term_meta( $term->term_id, $meta_key, true );
+			$icon = $this->prepare_icon( $source, $value );
+			if ( $icon ) {
+				$icons[ $term->term_id ] = $icon;
+			}
+		}
+
+		return $icons;
 	}
 
 	private function is_positive_id( $value ): bool {

@@ -5,6 +5,7 @@
     const iconClass = 'runthings-jsf-checkbox-icon';
     const filterIcons = new Map();
     const renderedIcons = new WeakMap();
+    const rowTermClasses = new WeakMap();
 
     function readIconData(marker) {
         const id = marker.dataset.runthingsCheckboxIcons;
@@ -17,7 +18,7 @@
         });
     }
 
-    function renderIcon(item) {
+    function renderItem(item) {
         const filter = item.closest(filterSelector);
         const data = filterIcons.get(filter?.dataset.filterId);
         if (!data) {
@@ -25,6 +26,22 @@
         }
 
         const input = item.querySelector('.jet-checkboxes-list__input');
+        const row = item.closest('.jet-checkboxes-list__row');
+        if (row) {
+            const termId = input?.value;
+            const termClass = /^[1-9][0-9]*$/.test(termId) ? `runthings-jsf-checkbox-term-${termId}` : null;
+            const previousClass = rowTermClasses.get(row);
+
+            if (previousClass && previousClass !== termClass) {
+                row.classList.remove(previousClass);
+                rowTermClasses.delete(row);
+            }
+            if (termClass) {
+                row.classList.add(termClass);
+                rowTermClasses.set(row, termClass);
+            }
+        }
+
         const label = item.querySelector('.jet-checkboxes-list__label');
         if (!input || !label) {
             return;
@@ -66,7 +83,7 @@
     }
 
     document.querySelectorAll(dataSelector).forEach(readIconData);
-    document.querySelectorAll(`${filterSelector} ${itemSelector}`).forEach(renderIcon);
+    document.querySelectorAll(`${filterSelector} ${itemSelector}`).forEach(renderItem);
 
     // JetSmartFilters can replace rows without reloading the page or the add-on's script.
     const observer = new MutationObserver((records) => {
@@ -106,7 +123,7 @@
             }
         }
 
-        items.forEach(renderIcon);
+        items.forEach(renderItem);
     });
 
     observer.observe(document.body, {
