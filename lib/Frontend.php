@@ -4,6 +4,7 @@ namespace Runthings\CheckboxIconsForJsf;
 
 use Elementor\Icons_Manager;
 use Elementor\Plugin as Elementor;
+use Jet_Engine_Icons_Manager;
 use Jet_Smart_Filters_Filter_Instance;
 use WP_Term;
 
@@ -27,7 +28,7 @@ final class Frontend {
 		$meta_key = get_post_meta( $filter_id, Settings::META_KEY, true );
 		$source = get_post_meta( $filter_id, Settings::SOURCE, true ) ?: 'css';
 		if ( ! is_string( $taxonomy ) || ! taxonomy_exists( $taxonomy ) || ! is_string( $meta_key ) ||
-			! in_array( $source, array( 'css', 'elementor', 'media' ), true ) ) {
+			! in_array( $source, array( 'css', 'elementor', 'jetengine', 'media' ), true ) ) {
 			return;
 		}
 
@@ -122,6 +123,19 @@ final class Frontend {
 		} ) );
 		if ( ! $classes || ( 'elementor' === $source && ! $this->enqueue_icon_font( $classes ) ) ) {
 			return null;
+		}
+
+		if ( 'jetengine' === $source ) {
+			if ( ! class_exists( Jet_Engine_Icons_Manager::class ) ) {
+				return null;
+			}
+
+			$icon_type = Jet_Engine_Icons_Manager::find_icon_type( implode( ' ', $classes ) );
+			if ( ! $icon_type ) {
+				return null;
+			}
+
+			Jet_Engine_Icons_Manager::enqueue_icon_assets( $icon_type );
 		}
 
 		return array( 'classes' => $classes );

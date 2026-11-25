@@ -41,6 +41,7 @@ final class Settings {
 				'value'      => 'css',
 				'options'    => array(
 					'elementor' => __( 'Elementor custom icon font', 'runthings-checkbox-icons-for-jsf' ),
+					'jetengine' => __( 'JetEngine Icon Picker', 'runthings-checkbox-icons-for-jsf' ),
 					'css'       => __( 'CSS class', 'runthings-checkbox-icons-for-jsf' ),
 					'media'     => __( 'Media image', 'runthings-checkbox-icons-for-jsf' ),
 				),
