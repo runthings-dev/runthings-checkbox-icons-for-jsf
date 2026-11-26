@@ -6,14 +6,7 @@
     line-height: 1;
     text-align: center;
     vertical-align: middle;
-}
-
-.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon--start {
     margin-inline-end: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
-}
-
-.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon--end {
-    margin-inline-start: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
 }
 
 .runthings-jsf-checkbox-icon > span,

@@ -8,7 +8,6 @@ final class Settings {
 	public const ENABLED = '_runthings_jsf_checkbox_icons_enabled';
 	public const SOURCE = '_runthings_jsf_checkbox_icons_source';
 	public const META_KEY = '_runthings_jsf_checkbox_icons_meta_key';
-	public const PLACEMENT = '_runthings_jsf_checkbox_icons_placement';
 
 	public function add_settings( array $schema ): array {
 		if ( ! isset( $schema['settings_block']['settings'] ) ) {
@@ -51,16 +50,6 @@ final class Settings {
 				'title'       => __( 'Term meta key', 'runthings-checkbox-icons-for-jsf' ),
 				'description' => __( 'Enter the field key that stores the icon on each term.', 'runthings-checkbox-icons-for-jsf' ),
 				'conditions'  => $enabled_conditions,
-			),
-			self::PLACEMENT => array(
-				'type'       => 'select',
-				'title'      => __( 'Icon placement', 'runthings-checkbox-icons-for-jsf' ),
-				'value'      => 'start',
-				'options'    => array(
-					'start' => __( 'Start', 'runthings-checkbox-icons-for-jsf' ),
-					'end'   => __( 'End', 'runthings-checkbox-icons-for-jsf' ),
-				),
-				'conditions' => $enabled_conditions,
 			),
 		);
 

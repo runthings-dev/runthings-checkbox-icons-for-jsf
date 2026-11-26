@@ -11,13 +11,13 @@ Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
 
 == Description ==
 
-Checkbox Icons for JetSmartFilters reads icons from term metadata and displays them before or after the option label. Configure each Checkboxes list with a Taxonomies data source independently.
+Checkbox Icons for JetSmartFilters reads icons from term metadata and displays them before the option label. Configure each Checkboxes list with a Taxonomies data source independently.
 
 == Installation ==
 
 1. Install and activate JetSmartFilters and this add-on.
 2. Edit a Checkboxes list that uses the Taxonomies data source in Smart Filters.
-3. Under Filter Settings, find Option Icons. Turn on Enable option icons and set the icon source, term meta key and placement.
+3. Under Filter Settings, find Option Icons. Turn on Enable option icons and set the icon source and term meta key.
 4. Assign icons to your terms through the existing term metadata field.
 
 == Frequently Asked Questions ==

@@ -9,11 +9,10 @@
 
     function readIconData(marker) {
         const id = marker.dataset.runthingsCheckboxIcons;
-        const { placement, icons } = JSON.parse(marker.dataset.icons);
+        const { icons } = JSON.parse(marker.dataset.icons);
         const current = filterIcons.get(id);
 
         filterIcons.set(id, {
-            placement,
             icons: { ...current?.icons, ...icons },
         });
     }
@@ -50,7 +49,7 @@
         const icon = Object.hasOwn(data.icons, input.value) ? data.icons[input.value] : null;
         const existing = label.querySelector(`:scope > .${iconClass}`);
         const rendered = renderedIcons.get(existing);
-        if (rendered && rendered.icon === icon && rendered.placement === data.placement) {
+        if (rendered === icon) {
             return;
         }
 
@@ -60,7 +59,7 @@
         }
 
         const wrapper = document.createElement('span');
-        wrapper.classList.add(iconClass, `${iconClass}--${data.placement}`);
+        wrapper.classList.add(iconClass);
         wrapper.setAttribute('aria-hidden', 'true');
 
         if (icon.url) {
@@ -74,12 +73,8 @@
             wrapper.append(glyph);
         }
 
-        renderedIcons.set(wrapper, { icon, placement: data.placement });
-        if (data.placement === 'end') {
-            label.append(wrapper);
-        } else {
-            label.prepend(wrapper);
-        }
+        renderedIcons.set(wrapper, icon);
+        label.prepend(wrapper);
     }
 
     document.querySelectorAll(dataSelector).forEach(readIconData);

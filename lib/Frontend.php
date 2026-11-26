@@ -21,8 +21,7 @@ final class Frontend {
 		}
 
 		$data = wp_json_encode( array(
-			'placement' => 'end' === get_post_meta( $filter_id, Settings::PLACEMENT, true ) ? 'end' : 'start',
-			'icons'     => $this->get_icons( $filter_id, $args['options'] ),
+			'icons' => $this->get_icons( $filter_id, $args['options'] ),
 		) );
 		if ( false === $data ) {
 			return;
