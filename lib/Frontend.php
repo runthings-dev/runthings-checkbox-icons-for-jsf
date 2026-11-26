@@ -2,6 +2,7 @@
 
 namespace Runthings\CheckboxIconsForJsf;
 
+use Elementor\Plugin as Elementor_Plugin;
 use Jet_Engine_Icons_Manager;
 use Jet_Smart_Filters_Filter_Instance;
 use WP_Term;
@@ -20,9 +21,19 @@ final class Frontend {
 			return;
 		}
 
-		$data = wp_json_encode( array(
-			'icons' => $this->get_icons( $filter_id, $args['options'] ),
-		) );
+		$editor_styles = null;
+		if ( class_exists( Elementor_Plugin::class ) && (
+			Elementor_Plugin::$instance->editor->is_edit_mode() || Elementor_Plugin::$instance->preview->is_preview_mode()
+		) ) {
+			$editor_styles = array();
+		}
+
+		$icon_data = array( 'icons' => $this->get_icons( $filter_id, $args['options'], $editor_styles ) );
+		if ( $editor_styles ) {
+			$icon_data['editorStyles'] = array_keys( $editor_styles );
+		}
+
+		$data = wp_json_encode( $icon_data );
 		if ( false === $data ) {
 			return;
 		}
@@ -42,7 +53,7 @@ final class Frontend {
 		wp_enqueue_script( HANDLE, $assets . 'checkbox-icons.js', array(), VERSION, true );
 	}
 
-	private function get_icons( int $filter_id, array $options ): array {
+	private function get_icons( int $filter_id, array $options, ?array &$editor_styles ): array {
 		$taxonomy = get_post_meta( $filter_id, '_source_taxonomy', true );
 		$meta_key = get_post_meta( $filter_id, Settings::META_KEY, true );
 		$source = get_post_meta( $filter_id, Settings::SOURCE, true ) ?: 'css';
@@ -89,7 +100,7 @@ final class Frontend {
 		$icons = array();
 		foreach ( $terms as $term ) {
 			$value = get_term_meta( $term->term_id, $meta_key, true );
-			$icon = $this->prepare_icon( $source, $value );
+			$icon = $this->prepare_icon( $source, $value, $editor_styles );
 			if ( $icon ) {
 				$icons[ $term->term_id ] = $icon;
 			}
@@ -102,7 +113,7 @@ final class Frontend {
 		return ( is_int( $value ) || is_string( $value ) ) && 1 === preg_match( '/^[1-9][0-9]*$/D', (string) $value );
 	}
 
-	private function prepare_icon( string $source, $value ): ?array {
+	private function prepare_icon( string $source, $value, ?array &$editor_styles ): ?array {
 		if ( 'media' === $source ) {
 			if ( ! $this->is_positive_id( $value ) ) {
 				return null;
@@ -140,8 +151,31 @@ final class Frontend {
 			}
 
 			Jet_Engine_Icons_Manager::enqueue_icon_assets( $icon_type );
+			if ( null !== $editor_styles ) {
+				$this->collect_editor_styles( $icon_type, $editor_styles );
+			}
 		}
 
 		return array( 'classes' => $classes );
+	}
+
+	private function collect_editor_styles( string $icon_type, array &$editor_styles ): void {
+		$library = Jet_Engine_Icons_Manager::get_icon_type_data( $icon_type );
+		if ( empty( $library['icon_css'] ) ) {
+			return;
+		}
+
+		// Elementor's widget AJAX response carries the HTML but does not print queued styles.
+		$urls = (array) ( $library['icon_depends'] ?? array() );
+		$urls[] = $library['icon_css'];
+		foreach ( $urls as $url ) {
+			if ( ! empty( $library['version'] ) ) {
+				$url = add_query_arg( 'ver', $library['version'], $url );
+			}
+			$url = esc_url_raw( $url, array( 'http', 'https' ) );
+			if ( $url ) {
+				$editor_styles[ $url ] = true;
+			}
+		}
 	}
 }

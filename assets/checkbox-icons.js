@@ -13,12 +13,32 @@
 
     function readIconData(marker) {
         const id = marker.dataset.runthingsCheckboxIcons;
-        const { icons } = JSON.parse(marker.dataset.icons);
+        const { icons, editorStyles = [] } = JSON.parse(marker.dataset.icons);
         const current = filterIcons.get(id);
 
         filterIcons.set(id, {
             icons: { ...current?.icons, ...icons },
         });
+
+        if (editorStyles.length) {
+            loadEditorStyles(editorStyles);
+        }
+    }
+
+    function loadEditorStyles(urls) {
+        const loaded = new Set(Array.from(document.querySelectorAll('link[rel="stylesheet"]'), (link) => link.href));
+        for (const url of urls) {
+            const href = new URL(url, document.baseURI).href;
+            if (loaded.has(href)) {
+                continue;
+            }
+
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            document.head.append(link);
+            loaded.add(href);
+        }
     }
 
     function renderItem(item) {
