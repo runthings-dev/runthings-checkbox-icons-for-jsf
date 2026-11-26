@@ -48,7 +48,7 @@ final class Settings {
 			self::META_KEY => array(
 				'type'        => 'text',
 				'title'       => __( 'Term meta key', 'runthings-checkbox-icons-for-jsf' ),
-				'description' => __( 'Enter the field key that stores the icon on each term.', 'runthings-checkbox-icons-for-jsf' ),
+				'description' => __( 'Enter the key of the field that stores the icon for the selected taxonomy. For a JetEngine field, open it under JetEngine → Taxonomies or JetEngine → Meta Boxes and copy its Name/ID.', 'runthings-checkbox-icons-for-jsf' ),
 				'conditions'  => $enabled_conditions,
 			),
 		);
