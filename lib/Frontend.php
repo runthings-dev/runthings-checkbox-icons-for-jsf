@@ -27,15 +27,19 @@ final class Frontend {
 			return;
 		}
 
-		$assets = plugin_dir_url( PLUGIN_FILE ) . 'assets/';
-		wp_enqueue_style( HANDLE, $assets . 'checkbox-icons.css', array(), VERSION );
-		wp_enqueue_script( HANDLE, $assets . 'checkbox-icons.js', array(), VERSION, true );
+		$this->enqueue_assets();
 
 		printf(
 			'<template data-runthings-checkbox-icons="%1$s" data-icons="%2$s"></template>',
 			esc_attr( $filter_id ),
 			esc_attr( $data )
 		);
+	}
+
+	public function enqueue_assets(): void {
+		$assets = plugin_dir_url( PLUGIN_FILE ) . 'assets/';
+		wp_enqueue_style( HANDLE, $assets . 'checkbox-icons.css', array(), VERSION );
+		wp_enqueue_script( HANDLE, $assets . 'checkbox-icons.js', array(), VERSION, true );
 	}
 
 	private function get_icons( int $filter_id, array $options ): array {

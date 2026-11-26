@@ -1,4 +1,4 @@
-.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon {
+.runthings-jsf-checkbox-icon {
     display: inline-block;
     inline-size: 1em;
     block-size: 1em;
@@ -6,7 +6,53 @@
     line-height: 1;
     text-align: center;
     vertical-align: middle;
+}
+
+.jet-checkboxes-list__label > .runthings-jsf-checkbox-icon {
     margin-inline-end: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
+}
+
+.jet-checkboxes-list__button.runthings-jsf-checkbox-layout {
+    align-items: center;
+}
+
+.runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-icon {
+    flex: 0 0 1em;
+    margin-inline-end: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
+}
+
+.runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-icon--trailing {
+    margin-inline-start: var(--runthings-jsf-checkbox-icon-gap, 0.5rem);
+    margin-inline-end: 0;
+}
+
+.runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-icon--placeholder {
+    display: none;
+    visibility: hidden;
+}
+
+.jet-checkboxes-list:has(.runthings-jsf-checkbox-icon:not(.runthings-jsf-checkbox-icon--placeholder))
+    .runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-icon--placeholder {
+    display: inline-block;
+}
+
+.runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-label--fill {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.jet-checkboxes-list .runthings-jsf-checkbox-layout > .runthings-jsf-checkbox-component-hidden {
+    display: none;
+}
+
+.jet-checkboxes-list__input:checked + .runthings-jsf-checkbox-layout--no-checkbox {
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.jet-checkboxes-list__input[tabindex]:focus-visible + .runthings-jsf-checkbox-layout {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 
 .runthings-jsf-checkbox-icon > span,
@@ -14,6 +60,17 @@
     display: block;
     inline-size: 100%;
     block-size: 100%;
+}
+
+.runthings-jsf-checkbox-icon > span,
+.runthings-jsf-checkbox-icon > span::before {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.runthings-jsf-checkbox-icon > span::before {
+    inline-size: 1em;
+    block-size: 1em;
 }
 
 .runthings-jsf-checkbox-icon > img {

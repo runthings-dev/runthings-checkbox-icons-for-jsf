@@ -34,7 +34,13 @@ One way to do this is to use JetEngine to add meta fields to your Taxonomies.
 
 = How do I change the size and spacing? =
 
+In Elementor, open the Checkboxes Filter widget and go to Style > Term Icons.
+
 Set the CSS custom properties `--runthings-jsf-checkbox-icon-size` and `--runthings-jsf-checkbox-icon-gap` on the filter or one of its ancestors. The defaults are `1.25em` and `0.5rem`.
+
+= How do I change the order of the checkbox, label and term icon? =
+
+In Style > Term Icons, add, remove or drag the row components into order. Set Label width to Fill remaining space to push later components to the edge of the row. On the Term Icon component, Reserve icon space keeps items aligned when only some terms have icons.
 
 == Changelog ==
 
