@@ -49,8 +49,10 @@ final class Frontend {
 
 	public function enqueue_assets(): void {
 		$assets = plugin_dir_url( PLUGIN_FILE ) . 'assets/';
+		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+
 		wp_enqueue_style( HANDLE, $assets . 'checkbox-icons.css', array(), VERSION );
-		wp_enqueue_script( HANDLE, $assets . 'checkbox-icons.js', array(), VERSION, true );
+		wp_enqueue_script( HANDLE, $assets . "checkbox-icons{$suffix}.js", array(), VERSION, true );
 	}
 
 	private function get_icons( int $filter_id, array $options, ?array &$editor_styles ): array {

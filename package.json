@@ -1,0 +1,15 @@
+{
+  "name": "runthings-checkbox-icons-for-jsf",
+  "version": "0.1.0",
+  "description": "Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.",
+  "scripts": {
+    "build": "npm run minify",
+    "minify": "terser assets/checkbox-icons.js -o assets/checkbox-icons.min.js --compress --mangle --comments false --source-map \"base='assets',url='checkbox-icons.min.js.map'\""
+  },
+  "devDependencies": {
+    "terser": "^5.36.0"
+  },
+  "author": "runthingsdev",
+  "license": "GPL-3.0-or-later",
+  "private": true
+}
