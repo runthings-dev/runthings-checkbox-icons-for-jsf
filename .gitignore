@@ -8,6 +8,8 @@ composer.lock
 # Build files
 /dist/
 /build/
+/assets/checkbox-icons.min.js
+/assets/checkbox-icons.min.js.map
 
 # IDE files
 .idea/
