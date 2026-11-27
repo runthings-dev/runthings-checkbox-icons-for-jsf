@@ -19,6 +19,10 @@ final class Settings {
 			'_data_source' => 'taxonomies',
 		);
 		$enabled_conditions = array_merge( $checkbox_conditions, array( self::ENABLED => true ) );
+		$source_options = array();
+		foreach ( IconSources::get_sources() as $source_id => $source ) {
+			$source_options[ $source_id ] = $source['label'];
+		}
 
 		// JetSmartFilters evaluates visibility conditions within each settings block.
 		$schema['settings_block']['settings'] += array(
@@ -38,17 +42,13 @@ final class Settings {
 				'type'       => 'select',
 				'title'      => __( 'Icon source', 'runthings-checkbox-icons-for-jsf' ),
 				'value'      => 'css',
-				'options'    => array(
-					'jetengine' => __( 'JetEngine Icon Picker', 'runthings-checkbox-icons-for-jsf' ),
-					'css'       => __( 'CSS class', 'runthings-checkbox-icons-for-jsf' ),
-					'media'     => __( 'Media image', 'runthings-checkbox-icons-for-jsf' ),
-				),
+				'options'    => $source_options,
 				'conditions' => $enabled_conditions,
 			),
 			self::META_KEY => array(
 				'type'        => 'text',
-				'title'       => __( 'Term meta key', 'runthings-checkbox-icons-for-jsf' ),
-				'description' => __( 'Enter the key of the field that stores the icon for the selected taxonomy. For a JetEngine field, open it under JetEngine → Taxonomies or JetEngine → Meta Boxes and copy its Name/ID.', 'runthings-checkbox-icons-for-jsf' ),
+				'title'       => __( 'Icon field key', 'runthings-checkbox-icons-for-jsf' ),
+				'description' => __( 'For built-in sources, enter the term meta key. For a JetEngine field, copy its Name/ID from JetEngine → Taxonomies or JetEngine → Meta Boxes. Custom sources can define how they use this key.', 'runthings-checkbox-icons-for-jsf' ),
 				'conditions'  => $enabled_conditions,
 			),
 		);

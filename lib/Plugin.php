@@ -5,6 +5,7 @@ namespace Runthings\CheckboxIconsForJsf;
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/Settings.php';
+require_once __DIR__ . '/IconSources.php';
 require_once __DIR__ . '/Frontend.php';
 require_once __DIR__ . '/WidgetLayout.php';
 
