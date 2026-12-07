@@ -20,5 +20,16 @@ final class Plugin {
 		add_action( 'elementor/element/jet-smart-filters-checkboxes/section_item_style/after_section_end', array( $widget_layout, 'add_controls' ) );
 		add_filter( 'elementor/widget/render_content', array( $widget_layout, 'add_layout_data' ), 10, 2 );
 		add_action( 'elementor/preview/enqueue_scripts', array( $frontend, 'enqueue_assets' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( PLUGIN_FILE ), array( $this, 'add_github_action_link' ) );
+	}
+
+	public function add_github_action_link( array $links ): array {
+		$links[] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( 'https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf' ),
+			esc_html__( 'GitHub', 'runthings-checkbox-icons-for-jsf' )
+		);
+
+		return $links;
 	}
 }
