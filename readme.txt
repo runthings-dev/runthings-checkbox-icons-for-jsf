@@ -24,13 +24,6 @@ Enable icons under **Option Icons** when editing a Checkboxes filter that uses t
 * Reserve space for missing icons to keep labels aligned.
 * Register custom icon sources using the `runthings_jsf_checkbox_icon_sources` WordPress filter hook.
 
-= Links =
-
-* [Plugin page](https://runthings.dev/wordpress-plugins/checkbox-icons-for-jetsmartfilters/)
-* [WordPress.org Plugin Directory](https://wordpress.org/plugins/runthings-checkbox-icons-for-jsf/)
-* [Source repository](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf)
-* [Report an issue or suggest a feature](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf/issues/new)
-
 == Installation ==
 
 1. Install and activate JetSmartFilters and this add-on.
@@ -64,6 +57,10 @@ In Style > Term Icons, add, remove or drag the row components into order. Set La
 
 Use the `runthings_jsf_checkbox_icon_sources` WordPress filter. The [developer documentation on GitHub](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf/blob/master/DEVELOPERS.md#register-a-custom-icon-source) explains the callback arguments and return values and includes a PHP example.
 
+= I have a feature idea / I've found a bug =
+
+You can suggest a feature, report a bug, or contribute to the project through the [GitHub repository](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf).
+
 == Screenshots ==
 
 1. Checkbox filters using standard font icons, custom font icons, and CSS classes.
@@ -76,6 +73,12 @@ Use the `runthings_jsf_checkbox_icon_sources` WordPress filter. The [developer d
 = 0.1.0 =
 
 * Initial version.
+
+== Additional Notes ==
+
+Built by Matthew Harris of runthings.dev, copyright 2026.
+
+Visit [runthings.dev](https://runthings.dev/) for more WordPress plugins and resources.
 
 == License ==
 
