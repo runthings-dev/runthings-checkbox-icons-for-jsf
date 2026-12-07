@@ -28,15 +28,15 @@ Checkbox Icons for JetSmartFilters displays decorative icons alongside taxonomy 
 * CSS class: one or more space-separated classes defined in your site's CSS.
 * Media image: a WordPress image attachment ID. Existing SVG image attachments can also be used.
 
-= How do I set up the term metadata? =
+= How do I set up the term metadata for icons? =
 
-One way to do this is to use JetEngine to add meta fields to your Taxonomies.
+Use a plugin that supports custom fields for taxonomy terms. In JetEngine, for example, add the field to your taxonomy, then edit each term to enter its value.
 
 = How do I change the size and spacing? =
 
-In Elementor, open the Checkboxes Filter widget and go to Style > Term Icons.
+In Elementor, open the Checkboxes Filter widget and use the controls under Style > Term Icons.
 
-Set the CSS custom properties `--runthings-jsf-checkbox-icon-size` and `--runthings-jsf-checkbox-icon-gap` on the filter or one of its ancestors. The defaults are `1.25em` and `0.5rem`.
+If you prefer to use CSS, set `--runthings-jsf-checkbox-icon-size` and `--runthings-jsf-checkbox-icon-gap` on the filter or one of its ancestors. The default size is `1.25em` and the default gap is `0.5rem`.
 
 = How do I change the order of the checkbox, label and term icon? =
 
