@@ -2,6 +2,7 @@
 /**
  * Plugin Name: Checkbox Icons for JetSmartFilters
  * Description: Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
+ * Plugin URI: https://runthings.dev/wordpress-plugins/checkbox-icons-for-jetsmartfilters/
  * Version: 0.1.0
  * Author: runthingsdev
  * Author URI: https://runthings.dev
