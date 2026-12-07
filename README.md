@@ -57,19 +57,19 @@ You can suggest a feature, report a bug, or contribute to the project through th
 
 1. Checkbox filters using standard font icons, custom font icons, and CSS classes.
 
-   ![Checkbox filters using standard font icons, custom font icons, and CSS classes.](.wordpress-org/screenshot-1.png)
+   ![Checkbox filters using standard font icons, custom font icons, and CSS classes.](https://raw.githubusercontent.com/runthings-dev/runthings-checkbox-icons-for-jsf/master/.wordpress-org/screenshot-1.png)
 
 2. A checkbox filter using media images alongside two custom layouts that move the icon or checkbox to the end of the row.
 
-   ![A checkbox filter using media images alongside two custom layouts that move the icon or checkbox to the end of the row.](.wordpress-org/screenshot-2.png)
+   ![A checkbox filter using media images alongside two custom layouts that move the icon or checkbox to the end of the row.](https://raw.githubusercontent.com/runthings-dev/runthings-checkbox-icons-for-jsf/master/.wordpress-org/screenshot-2.png)
 
 3. Elementor’s Term Icons controls for arranging row components, reserving icon space, setting label width, and adjusting icon size and spacing.
 
-   ![Elementor’s Term Icons controls for arranging row components, reserving icon space, setting label width, and adjusting icon size and spacing.](.wordpress-org/screenshot-3.png)
+   ![Elementor’s Term Icons controls for arranging row components, reserving icon space, setting label width, and adjusting icon size and spacing.](https://raw.githubusercontent.com/runthings-dev/runthings-checkbox-icons-for-jsf/master/.wordpress-org/screenshot-3.png)
 
 4. JetSmartFilters’ Option Icons admin settings with Media image selected and a term meta field key entered.
 
-   ![JetSmartFilters’ Option Icons admin settings with Media image selected and a term meta field key entered.](.wordpress-org/screenshot-4.png)
+   ![JetSmartFilters’ Option Icons admin settings with Media image selected and a term meta field key entered.](https://raw.githubusercontent.com/runthings-dev/runthings-checkbox-icons-for-jsf/master/.wordpress-org/screenshot-4.png)
 
 ## Changelog
 
