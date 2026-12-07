@@ -1,8 +1,8 @@
 === Checkbox Icons for JetSmartFilters ===
 Contributors: runthingsdev
 Tags: jetsmartfilters, crocoblock, jetengine
-Requires at least: 6.6
-Requires PHP: 8.0
+Requires at least: 6.8
+Requires PHP: 8.1
 Tested up to: 7.2
 Stable tag: 0.1.0
 License: GPLv3 or later
