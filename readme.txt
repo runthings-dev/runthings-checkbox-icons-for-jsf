@@ -23,6 +23,13 @@ Enable icons under **Option Icons** when editing a Checkboxes filter that uses t
 * Reserve space for missing icons to keep labels aligned.
 * Register custom icon sources using the `runthings_jsf_checkbox_icon_sources` WordPress filter hook.
 
+= Links =
+
+* [Plugin page](https://runthings.dev/wordpress-plugins/checkbox-icons-for-jetsmartfilters/)
+* [WordPress.org Plugin Directory](https://wordpress.org/plugins/runthings-checkbox-icons-for-jsf/)
+* [Source repository](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf)
+* [Report an issue or suggest a feature](https://github.com/runthings-dev/runthings-checkbox-icons-for-jsf/issues/new)
+
 == Installation ==
 
 1. Install and activate JetSmartFilters and this add-on.
