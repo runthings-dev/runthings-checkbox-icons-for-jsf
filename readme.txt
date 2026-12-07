@@ -3,6 +3,7 @@ Contributors: runthingsdev
 Tags: jetsmartfilters, crocoblock, jetengine
 Requires at least: 6.6
 Requires PHP: 8.0
+Tested up to: 7.2
 Stable tag: 0.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
