@@ -17,24 +17,35 @@ Return exactly one of the following.
 - `array( 'classes' => 'my-icon my-icon-leaf' )` for space-separated CSS classes. Load the stylesheet that defines the classes on the pages that use them.
 - `null` for a term without an icon.
 
-### Example
+### Example with CSS classes
 
-The example reads a map of term IDs to attachment IDs from a WordPress option. The field key identifies which map to use.
+This example gives each checkbox option a circle or square at random when the filter renders. Add the PHP to your plugin or child theme’s `functions.php`.
 
 ```php
 add_filter( 'runthings_jsf_checkbox_icon_sources', static function ( array $sources ): array {
-    $sources['my_plugin_icon_map'] = array(
-        'label'    => 'My icon map',
-        'callback' => static function ( WP_Term $term, string $field_key, int $filter_id ): ?array {
-            $icons = get_option( 'my_plugin_icons_' . $field_key, array() );
-            if ( empty( $icons[ $term->term_id ] ) ) {
-                return null;
-            }
+    $sources['my_random_shapes'] = array(
+        'label'    => 'Random shapes',
+        'callback' => static function (): array {
+            $classes = array( 'jsf-test-circle', 'jsf-test-square' );
 
-            return array( 'attachment_id' => $icons[ $term->term_id ] );
+            return array( 'classes' => $classes[ array_rand( $classes ) ] );
         },
     );
 
     return $sources;
 } );
 ```
+
+Add this CSS to your site’s stylesheet to display the shapes.
+
+```css
+.jsf-test-circle::before {
+    content: "●";
+}
+
+.jsf-test-square::before {
+    content: "■";
+}
+```
+
+In your Checkboxes filter, enable option icons and select **Random shapes** as the **Icon source**. Leave **Icon field key** blank.
