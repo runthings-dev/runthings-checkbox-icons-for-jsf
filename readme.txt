@@ -71,6 +71,13 @@ Return exactly one of the following.
 * `array( 'classes' => 'my-icon my-icon-leaf' )` for space-separated CSS classes. Load the stylesheet that defines the classes on the pages that use them.
 * `null` for a term without an icon.
 
+== Screenshots ==
+
+1. Checkbox filters using standard font icons, custom font icons, and CSS classes.
+2. A checkbox filter using media images alongside two custom layouts that move the icon or checkbox to the end of the row.
+3. Elementor’s Term Icons controls for arranging row components, reserving icon space, setting label width, and adjusting icon size and spacing.
+4. JetSmartFilters’ Option Icons admin settings with Media image selected and a term meta field key entered.
+
 == Changelog ==
 
 = 0.1.0 =
