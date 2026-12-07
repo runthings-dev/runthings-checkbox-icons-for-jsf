@@ -11,7 +11,17 @@ Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
 
 == Description ==
 
-Checkbox Icons for JetSmartFilters displays decorative icons alongside taxonomy checkbox options. Configure the icon source and field key for each Checkboxes filter.
+Checkbox Icons for JetSmartFilters adds decorative icons alongside the labels in taxonomy checkbox filters. Use them to help visitors scan a list of product categories, amenities, or other options at a glance. For example, a holiday rental site could show a paw icon next to “Pet friendly” and a Wi-Fi icon next to “Wi-Fi”.
+
+Enable icons under **Option Icons** when editing a Checkboxes filter that uses the Taxonomies data source. Choose the icon source and field key for that filter, then set the icon on each taxonomy term. In Elementor, open **Style > Term Icons** on the Checkboxes Filter widget to adjust the layout, icon size, and spacing for different screen sizes.
+
+= Features =
+
+* Add icons to taxonomy checkbox options using the JetEngine Icon Picker, CSS classes, or WordPress Media Library images.
+* Enable icons and choose the source separately for each JetSmartFilters checkbox filter.
+* Drag the checkbox, icon, and label into order in Elementor, with the option to align the icon or checkbox at the end of the row.
+* Reserve space for missing icons to keep labels aligned.
+* Register custom icon sources using the `runthings_jsf_checkbox_icon_sources` WordPress filter hook.
 
 == Installation ==
 
