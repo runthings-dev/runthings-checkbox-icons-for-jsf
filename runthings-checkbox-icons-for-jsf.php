@@ -21,6 +21,7 @@ if (!defined('WPINC')) {
 
 const VERSION = '0.1.0';
 const HANDLE = 'runthings-checkbox-icons-for-jsf';
+const PLUGIN_NAME = 'Checkbox Icons for JetSmartFilters';
 const PLUGIN_FILE = __FILE__;
 
 require_once __DIR__ . '/lib/Plugin.php';
