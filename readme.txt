@@ -1,6 +1,6 @@
 === Checkbox Icons for JetSmartFilters ===
 Contributors: runthingsdev
-Tags: jetsmartfilters, checkbox, taxonomy, icons
+Tags: jetsmartfilters, crocoblock, jetengine
 Requires at least: 6.6
 Requires PHP: 8.0
 Stable tag: 0.1.0
