@@ -70,9 +70,14 @@ You can suggest a feature, report a bug, or contribute to the project through th
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 - 8th December 2026 =
 
-* Initial version.
+* Initial release.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.
 
 == Additional Notes ==
 

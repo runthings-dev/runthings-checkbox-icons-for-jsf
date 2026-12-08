@@ -73,9 +73,9 @@ You can suggest a feature, report a bug, or contribute to the project through th
 
 ## Changelog
 
-### v0.1.0
+### v1.0.0 - 8th December 2026
 
-- Initial version.
+- Initial release.
 
 ## Additional Notes
 
