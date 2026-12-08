@@ -1,0 +1,138 @@
+# Copyright (C) 2026 runthingsdev
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T12:46:00+00:00\n"
+"Project-Id-Version: Checkbox Icons for JetSmartFilters 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/runthings-checkbox-icons-for-jsf\n"
+"X-Domain: runthings-checkbox-icons-for-jsf\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: runthings-checkbox-icons-for-jsf.php:3
+msgid "Checkbox Icons for JetSmartFilters"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: runthings-checkbox-icons-for-jsf.php:5
+msgid "https://runthings.dev/wordpress-plugins/checkbox-icons-for-jetsmartfilters/"
+msgstr ""
+
+#. Description of the plugin
+#: runthings-checkbox-icons-for-jsf.php:4
+msgid "Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters."
+msgstr ""
+
+#. Author of the plugin
+#: runthings-checkbox-icons-for-jsf.php:7
+msgid "runthingsdev"
+msgstr ""
+
+#. Author URI of the plugin
+#: runthings-checkbox-icons-for-jsf.php:8
+msgid "https://runthings.dev"
+msgstr ""
+
+#: lib/IconSources.php:14
+msgid "JetEngine Icon Picker"
+msgstr ""
+
+#: lib/IconSources.php:20
+msgid "CSS class"
+msgstr ""
+
+#: lib/IconSources.php:26
+msgid "Media image"
+msgstr ""
+
+#. translators: 1: Plugin name. 2: Comma-separated list of missing plugin names.
+#: lib/Plugin.php:50
+#, php-format
+msgid "%1$s requires these plugins to be installed and activated: %2$s."
+msgstr ""
+
+#: lib/Plugin.php:65
+msgid "GitHub"
+msgstr ""
+
+#: lib/Settings.php:32
+msgid "Option Icons"
+msgstr ""
+
+#: lib/Settings.php:37
+msgid "Enable option icons"
+msgstr ""
+
+#: lib/Settings.php:43
+msgid "Icon source"
+msgstr ""
+
+#: lib/Settings.php:50
+msgid "Icon field key"
+msgstr ""
+
+#: lib/Settings.php:51
+msgid "For built-in sources, enter the term meta key. For a JetEngine field, copy its Name/ID from JetEngine → Taxonomies or JetEngine → Meta Boxes. Custom sources can define how they use this key."
+msgstr ""
+
+#: lib/WidgetLayout.php:19
+msgid "Term Icons"
+msgstr ""
+
+#: lib/WidgetLayout.php:25
+msgid "Checkbox"
+msgstr ""
+
+#: lib/WidgetLayout.php:26
+msgid "Term Icon"
+msgstr ""
+
+#: lib/WidgetLayout.php:27
+msgid "Label"
+msgstr ""
+
+#: lib/WidgetLayout.php:34
+msgid "Component"
+msgstr ""
+
+#: lib/WidgetLayout.php:43
+msgid "Label width"
+msgstr ""
+
+#: lib/WidgetLayout.php:46
+msgid "Inline"
+msgstr ""
+
+#: lib/WidgetLayout.php:47
+msgid "Fill remaining space"
+msgstr ""
+
+#: lib/WidgetLayout.php:56
+msgid "Reserve icon space"
+msgstr ""
+
+#: lib/WidgetLayout.php:57
+msgid "Keep an empty slot for terms without an icon."
+msgstr ""
+
+#: lib/WidgetLayout.php:67
+msgid "Row components"
+msgstr ""
+
+#: lib/WidgetLayout.php:68
+msgid "Drag to reorder the components for taxonomy filters with option icons enabled. Use each component once. The Show Checkbox setting also controls checkbox visibility."
+msgstr ""
+
+#: lib/WidgetLayout.php:92
+msgid "Term icon size"
+msgstr ""
+
+#: lib/WidgetLayout.php:104
+msgid "Term icon spacing"
+msgstr ""

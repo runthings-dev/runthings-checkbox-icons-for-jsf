@@ -1,6 +1,6 @@
 {
   "name": "runthings-checkbox-icons-for-jsf",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.",
   "scripts": {
     "build": "npm run minify",
