@@ -1,4 +1,4 @@
-# Checkbox Icons for JetSmartFilters
+# FilterGlyph - Checkbox Icons for JetSmartFilters
 
 Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
 

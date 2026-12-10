@@ -1,4 +1,4 @@
-=== Checkbox Icons for JetSmartFilters ===
+=== FilterGlyph - Checkbox Icons for JetSmartFilters ===
 Contributors: runthingsdev
 Tags: jetsmartfilters, crocoblock, jetengine
 Requires at least: 6.8
