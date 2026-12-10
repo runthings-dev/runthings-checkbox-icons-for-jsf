@@ -70,11 +70,19 @@ You can suggest a feature, report a bug, or contribute to the project through th
 
 == Changelog ==
 
+= 1.0.1 - 10th December 2026 =
+
+* Renamed the plugin to FilterGlyph - Checkbox Icons for JetSmartFilters.
+* Clarified in the installation instructions that Elementor is required.
+
 = 1.0.0 - 8th December 2026 =
 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+The plugin is now named FilterGlyph - Checkbox Icons for JetSmartFilters. Elementor is still required.
 
 = 1.0.0 =
 Initial release.
