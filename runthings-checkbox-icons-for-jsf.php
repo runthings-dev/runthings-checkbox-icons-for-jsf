@@ -3,7 +3,7 @@
  * Plugin Name: FilterGlyph - Checkbox Icons for JetSmartFilters
  * Description: Adds decorative term icons to taxonomy checkbox filters in JetSmartFilters.
  * Plugin URI: https://runthings.dev/wordpress-plugins/checkbox-icons-for-jetsmartfilters/
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: runthingsdev
  * Author URI: https://runthings.dev
  * Requires at least: 6.8
@@ -19,7 +19,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const HANDLE = 'runthings-checkbox-icons-for-jsf';
 const PLUGIN_NAME = 'FilterGlyph - Checkbox Icons for JetSmartFilters';
 const PLUGIN_FILE = __FILE__;

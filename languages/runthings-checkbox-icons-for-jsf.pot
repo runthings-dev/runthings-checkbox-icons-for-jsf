@@ -8,15 +8,15 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T12:46:00+00:00\n"
-"Project-Id-Version: Checkbox Icons for JetSmartFilters 1.0.0\n"
+"POT-Creation-Date: 2026-12-10T13:54:39+00:00\n"
+"Project-Id-Version: FilterGlyph - Checkbox Icons for JetSmartFilters 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/runthings-checkbox-icons-for-jsf\n"
 "X-Domain: runthings-checkbox-icons-for-jsf\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: runthings-checkbox-icons-for-jsf.php:3
-msgid "Checkbox Icons for JetSmartFilters"
+msgid "FilterGlyph - Checkbox Icons for JetSmartFilters"
 msgstr ""
 
 #. Plugin URI of the plugin
